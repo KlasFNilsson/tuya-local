@@ -9,6 +9,7 @@ products:
 entities:
   - entity: humidifier
     class: dehumidifier
+    translation_only_key: extended
     dps:
       - id: 1
         name: switch
@@ -25,19 +26,33 @@ entities:
             value: 60
           - dps_val: "70"
             value: 70
-      # Fan speed as mode (Low/High)
-      - id: 4
+      - id: 5
         name: mode
         type: string
+        optional: true
         mapping:
-          - dps_val: low
-            value: eco
-          - dps_val: high
-            value: boost
+          - dps_val: manual
+            value: normal
+          - dps_val: dry
+            value: laundry
       # Current humidity measurement
       - id: 6
         name: sensor
         type: integer
+
+  - entity: fan
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+      - id: 4
+        name: speed
+        type: string
+        mapping:
+          - dps_val: low
+            value: 50
+          - dps_val: high
+            value: 100
 
   # Swing flap
   - entity: switch
